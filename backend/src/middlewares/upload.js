@@ -9,7 +9,7 @@ const parse = multer({
   storage: multer.memoryStorage(),
   limits: {
     files: 1,
-    fileSize: 10 * 1024 ** 2,
+    fileSize: 4 * 1024 ** 2,
     fields: 20,
     fieldSize: 32768,
     parts: 22,

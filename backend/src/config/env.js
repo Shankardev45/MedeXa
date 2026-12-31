@@ -30,7 +30,7 @@ const settings = z.object({
   DEV_SHOW_OTP: flag,
   ENABLE_EXTERNAL_AI: flag,
   SMTP_PORT: z.coerce.number().int().positive().default(587),
-  GEMINI_MODEL: z.string().default("gemini-2.5-flash"),
+  GEMINI_MODEL: z.string().default("gemini-3.1-flash-lite"),
   ...Object.fromEntries(
     "SMTP_HOST SMTP_USER SMTP_PASS SMTP_FROM TWILIO_SID TWILIO_TOKEN TWILIO_FROM S3_BUCKET S3_REGION GEMINI_API_KEY SEED_PASSWORD ADMIN_EMAIL ADMIN_PASSWORD"
       .split(" ")
@@ -58,8 +58,8 @@ if (env.NODE_ENV === "production") {
     env.ALLOWED_ORIGINS.some((x) => !x.startsWith("https://"))
   )
     throw Error("Require HTTPS origins and disable OTP display");
-  for (const key of "S3_BUCKET S3_REGION SMTP_HOST SMTP_USER SMTP_PASS SMTP_FROM TWILIO_SID TWILIO_TOKEN TWILIO_FROM".split(
-    " ",
-  ))
-    if (!env[key]) throw Error("Missing " + key);
+  for (const group of [["S3_BUCKET","S3_REGION"],["SMTP_HOST","SMTP_USER","SMTP_PASS","SMTP_FROM"],["TWILIO_SID","TWILIO_TOKEN","TWILIO_FROM"]]) {
+    if (group.some(k=>env[k]) && !group.every(k=>env[k])) throw Error("Incomplete provider configuration");
+  }
 }
+

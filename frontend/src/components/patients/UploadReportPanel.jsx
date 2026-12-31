@@ -187,7 +187,7 @@ export function UploadReportPanel({ patientData, onSuccess }) {
           <div style={{ fontSize: 14, color: "var(--ink-soft)" }}>
             {file ? <span style={{ color: "var(--teal)", fontWeight: 500 }}>{file.name}</span> : <span>Drag & drop or <span style={{ color: "var(--teal)" }}>browse</span></span>}
           </div>
-          <div className="text-xs text-faint" style={{ marginTop: 4 }}>PDF, PNG, JPG — max 10MB</div>
+          <div className="text-xs text-faint" style={{ marginTop: 4 }}>PDF, PNG, JPG — max 4MB</div>
         </label>
       </div>
 

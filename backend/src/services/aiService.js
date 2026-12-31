@@ -48,17 +48,9 @@ async function generate(input, fallback) {
 }
 export async function summary(patient) {
   const data = await context(patient);
-  const result = await generate(
-    { task: "Summarize chart completeness for patient review", data },
-    data.records +
-      " records, " +
-      data.allergies +
-      " allergies, " +
-      data.reminders +
-      " reminders. " +
-      data.risk_indicators.join(". "),
-  );
-  return { ...data, summary: result.text, source: result.source };
+  const summary = data.records+" records, "+data.allergies+" allergies, "+data.reminders+" reminders. "+data.risk_indicators.join(". ");
+  return {...data, summary, source:"local"};
+
 }
 export async function chat(body, patient) {
   const data = patient ? await context(patient) : undefined;
@@ -72,14 +64,18 @@ export async function chat(body, patient) {
       "Open My QR to generate a five-minute code. Sharing a code does not grant record access.";
   else if (/record|upload/i.test(body.message))
     answer =
-      "Use Upload to add a PDF, JPG or PNG up to 10 MB. Review saved documents in Records.";
+      "Use Upload to add a PDF, JPG or PNG up to 4 MB. Review saved documents in Records.";
+  // Only fixed help text may leave this service. Never include user text, history or account data.
+  const result = patient && /consent|qr|record|upload/i.test(body.message)
+    ? await generate({task:"Restate this app guidance concisely without adding facts or medical advice.",guidance:answer},answer)
+    : {text:answer,source:"local"};
   if (data)
-    answer +=
+    result.text +=
       " Your account has " +
       data.records +
       " records and " +
       data.reminders +
       " reminders.";
-  const result = await generate({ ...body, data }, answer);
+
   return { reply: result.text, response: result.text, source: result.source };
 }

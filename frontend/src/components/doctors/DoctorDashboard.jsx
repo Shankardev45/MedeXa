@@ -529,7 +529,7 @@ export function DoctorDashboard({ tab, setTab, role = "doctor", toggleSidebar })
                   <>
                     <div style={{ fontSize: 28, marginBottom: 6 }}>📁</div>
                     <div className="font-600">Click or drag file to upload</div>
-                    <div className="text-xs text-faint" style={{ marginTop: 4 }}>PDF, Images, Word, Excel · Max 10MB</div>
+                    <div className="text-xs text-faint" style={{ marginTop: 4 }}>PDF, PNG, JPG · Max 4MB</div>
                   </>
                 )}
               </div>

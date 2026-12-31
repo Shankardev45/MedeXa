@@ -8,6 +8,7 @@
     "lint": "npm run lint --prefix frontend && npm run lint --prefix backend",
     "test": "npm test --prefix backend",
     "dev": "npm start --",
-    "postinstall": "npm run setup"
+    "postinstall": "npm run setup",
+    "prepare:vercel": "npm run build && node hosting/build.mjs"
   }
 }

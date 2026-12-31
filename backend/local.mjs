@@ -9,6 +9,8 @@ import { once } from 'node:events'
 
 import { parse } from 'dotenv'
 const config = existsSync('.env.brevo') ? parse(readFileSync('.env.brevo')) : {}
+const ai = existsSync('.env.ai') ? parse(readFileSync('.env.ai')) : {}
+const geminiKey = ai.GEMINI_API_KEY?.trim() || process.env.GEMINI_API_KEY || ''
 const mail = {
   SMTP_USER: config.SMTP_USER?.trim() || '',
   SMTP_PASS: config.SMTP_PASS?.trim() || '',
@@ -49,7 +51,7 @@ async function stop(){
 }
 try {
   Object.assign(process.env,settings,{NODE_ENV:'development',DEV_SHOW_OTP:'true',
-    MONGODB_URI:rs.getUri('healthchain'),ALLOWED_ORIGINS:url,ENABLE_EXTERNAL_AI:'false',
+    MONGODB_URI:rs.getUri('healthchain'),ALLOWED_ORIGINS:url,GEMINI_API_KEY:geminiKey, ENABLE_EXTERNAL_AI:geminiKey ? 'true' : 'false',
     ...mail,SMTP_HOST:enabled ? 'smtp-relay.brevo.com' : '',SMTP_PORT:'587',TWILIO_SID:sms ? process.env.TWILIO_SID : '',S3_BUCKET:''})
   const {default:api} = await import('./src/app.js')
   const {connect} = await import('./src/config/db.js')

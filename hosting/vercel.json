@@ -1,0 +1,8 @@
+{
+  "framework": null, "trailingSlash": false,
+  "buildCommand": null,
+  "installCommand": "npm ci --omit=dev",
+  "outputDirectory": "public",
+  "rewrites": [{"source":"/api/:path*", "destination":"/api/index"}]
+}
+

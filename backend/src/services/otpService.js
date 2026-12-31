@@ -57,6 +57,10 @@ async function deliver(to, code) {
   process.stderr.write(text + "\n");
 }
 export async function send(identifier) {
+  if (e.NODE_ENV === "production") {
+    if (identifier.includes("@") && !e.SMTP_HOST) throw new AppError(503,"Email verification is awaiting sender setup. Use a demo account for now.");
+    if (!identifier.includes("@") && !e.TWILIO_SID) throw new AppError(503,"SMS is unavailable. Use your registered email.");
+  }
   const code = String(randomInt(100000, 1000000)),
     hash = digest(identifier, code);
   try {
