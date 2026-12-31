@@ -1,0 +1,10 @@
+.env*
+node_modules
+uploads
+*.log
+coverage
+!.env.example
+
+local.json
+local-db/
+uploads/

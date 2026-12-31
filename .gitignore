@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.env*
+local.json
+local-db/
+uploads/
+*.log
+*.bak*
+*.zip
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+.vercel/
+deployment/

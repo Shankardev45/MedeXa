@@ -1,0 +1,13 @@
+{
+  "name": "healthchain-local",
+  "private": true,
+  "scripts": {
+    "setup": "cd frontend && npm ci --include=dev && cd ../backend && npm ci --include=dev",
+    "build": "npm run build --prefix frontend",
+    "start": "npm run build && cd backend && node local.mjs",
+    "lint": "npm run lint --prefix frontend && npm run lint --prefix backend",
+    "test": "npm test --prefix backend",
+    "dev": "npm start --",
+    "postinstall": "npm run setup"
+  }
+}
